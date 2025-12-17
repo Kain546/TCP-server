@@ -1,0 +1,41 @@
+#include <stdint.h>
+
+uint16_t compute_checksum(const char *data, int length) {
+    uint32_t sum = 0;
+    
+    // Sum 16-bit words
+    for (int i = 0; i < length; i += 2) {
+        uint16_t word = (data[i] << 8);
+        if (i + 1 < length) {
+            word |= (data[i + 1] & 0xFF);
+        }
+        sum += word;
+    }
+    
+    // Add carry bits
+    while (sum >> 16) {
+        sum = (sum & 0xFFFF) + (sum >> 16);
+    }
+    
+    return ~sum & 0xFFFF;
+}
+
+
+error detction bit filp 
+
+void bit_flip(char *data, int length) {
+    int byte_pos = rand() % length;
+    int bit_pos = rand() % 8;
+    data[byte_pos] ^= (1 << bit_pos);  // Flip single bit
+}
+
+error detction  character swapping 
+
+void char_swap(char *data, int length) {
+    if (length <= 1) return;
+    int pos1 = rand() % (length - 1);
+    int pos2 = pos1 + 1;  // Always swap with next character
+    char temp = data[pos1];
+    data[pos1] = data[pos2];
+    data[pos2] = temp;
+}
